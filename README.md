@@ -50,9 +50,11 @@ ai/package-skills.sh
 
 This writes each skill to `ai/dist/` as a folder and a `.zip`.
 
-- **Claude** (chat, Cowork, cloud sessions): upload the zip at [claude.ai/customize/skills](https://claude.ai/customize/skills/yours).
+- **Claude** (chat, Projects, Duet, Cowork, cloud sessions): turn on code execution in Settings > Capabilities. Then open [Plugins](https://claude.ai/plugins), choose **Add > Upload plugin**, and pick a zip. If the sidebar shows **Customize** instead, use **Skills > + > Create skill > Upload a skill**. [Claude's skills help](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps.
 - **Gemini**: [create a skill](https://support.google.com/gemini?p=pn_skills) and select the skill's folder.
 - **Grok**: upload at [grok.com/skills](https://grok.com/skills).
 - **Grok Bot**: its docs describe no file upload. Paste the contents of `SKILL.md` into a chat and ask it to save them as a skill.
+
+Claude Code also syncs skills from the Claude account it is signed in to, so an uploaded skill can show up there next to the linked one.
 
 Uploads are copies, so upload again after changing a skill, and delete an app's copy when a skill is removed here. Skills marked `disable-model-invocation` only run in Claude Code when called by name. claude.ai rejects that setting, so the packaged copies leave it out and an app may start those skills by itself.
