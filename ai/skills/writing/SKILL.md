@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Human-facing prose drafting and editing. Use when writing or revising docs, RFCs, specs, runbooks, PR descriptions, commit messages, emails, chat messages, or status updates. Not for AI-slop cleanup (unslop), agent docs (writing-for-agents), or product UI copy.
+description: Human-facing prose drafting and editing. Use when writing or revising docs, RFCs, specs, runbooks, PR descriptions, commit messages, emails, chat messages, or status updates, or when asked to unslop a draft. Not for agent docs (writing-for-agents) or product UI copy.
 ---
 
 Write clear, direct, fact-preserving prose for human readers. Match structure and density to the format rather than applying one rigid template.
@@ -16,6 +16,8 @@ Apply these to every format:
 - **Prefer plain, active prose.** Use concrete verbs, unambiguous pronouns (repeat the noun when "it", "this", or "which" could refer to two things), one name per concept, and condition before instruction ("To reset the cache, run…").
 - **Match structure to density.** Use tables for comparisons or ownership and bullet lists for parallel items. Keep most paragraphs short (2–4 sentences), but keep longer sentences or denser paragraphs when breaking them up would obscure a technical argument.
 - **Skip filler and hype.** Cut throat-clearing openers, summary restatements, inflated adjectives, and unnecessary hedging ("it's worth noting", "simply", "seamlessly").
+
+When asked to unslop a draft, or to remove or flag AI writing patterns, follow [UNSLOP.md](UNSLOP.md).
 
 ## Format rules
 

@@ -30,6 +30,18 @@ The installer links files into place, so edits in the repo take effect right awa
 
 ## Skills
 
+Three skills carry most of the setup:
+
+- `design-principles`: how to make decisions the request leaves open.
+- `project-goals`: what success means for a project, and how to check it.
+- `empirical-research`: how to settle a question or test an idea with evidence.
+
+They stay generic. Each project keeps its own `docs/principles.md` and `docs/goals.md`, which win where they differ.
+
+The rest are tools for one job: `grilling`, `writing`, `writing-for-agents`, `no-comment` and `no-prose`.
+
+### Using them in each app
+
 The installer covers one place: Claude Code running on this Mac, which includes local sessions in the Claude app's Code tab. [Cowork and cloud sessions don't read `~/.claude/skills`](https://code.claude.com/docs/en/skills), and neither do Gemini or Grok. Those need an upload:
 
 ```sh
@@ -43,4 +55,4 @@ This writes each skill to `ai/dist/` as a folder and a `.zip`.
 - **Grok**: upload at [grok.com/skills](https://grok.com/skills).
 - **Grok Bot**: its docs describe no file upload. Paste the contents of `SKILL.md` into a chat and ask it to save them as a skill.
 
-Uploads are copies, so upload again after changing a skill. Skills marked `disable-model-invocation` only run in Claude Code when called by name. claude.ai rejects that setting, so the packaged copies leave it out and an app may start those skills by itself.
+Uploads are copies, so upload again after changing a skill, and delete an app's copy when a skill is removed here. Skills marked `disable-model-invocation` only run in Claude Code when called by name. claude.ai rejects that setting, so the packaged copies leave it out and an app may start those skills by itself.

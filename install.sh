@@ -76,15 +76,27 @@ remove_dead_link() {
   fi
 }
 
+# Finder can leave a .DS_Store that keeps a deleted skill's folder around, so
+# a skill exists only if its SKILL.md does.
+remove_retired_skill_link() {
+  [[ -L "$1" && ! -e "$1/SKILL.md" ]] || return 0
+  case "$(readlink "$1")" in
+    "$ROOT"/*)
+      echo "remove  $1"
+      run rm "$1"
+      ;;
+  esac
+}
+
 link_skills() {
   local skill entry
 
   remove_dead_link "$CLAUDE_HOME/skills"
   for entry in "$CLAUDE_HOME/skills"/*; do
-    [[ -e "$ROOT/ai/skills/$(basename "$entry")" ]] || remove_dead_link "$entry"
+    [[ -e "$ROOT/ai/skills/$(basename "$entry")/SKILL.md" ]] || remove_retired_skill_link "$entry"
   done
-  for skill in "$ROOT/ai/skills"/*/; do
-    skill="$(basename "$skill")"
+  for skill in "$ROOT/ai/skills"/*/SKILL.md; do
+    skill="$(basename "$(dirname "$skill")")"
     link "ai/skills/$skill" "$CLAUDE_HOME/skills/$skill"
   done
 }

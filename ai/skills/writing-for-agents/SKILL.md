@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Authoring or pruning agent documents. Use when creating or editing skills (SKILL.md), AGENTS.md, CLAUDE.md, or agent rules. Not for human-facing prose (writing, unslop).
+description: Authoring or pruning agent documents. Use when creating or editing skills (SKILL.md), AGENTS.md, CLAUDE.md, or agent rules. Not for human-facing prose (writing).
 ---
 
 # Writing for Agents

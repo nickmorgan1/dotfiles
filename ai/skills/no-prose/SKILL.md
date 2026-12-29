@@ -1,6 +1,6 @@
 ---
 name: no-prose
-description: Audits agent-facing prose (AGENTS.md, CLAUDE.md, rules, skills, and repo docs) to shrink context size by deleting derivable filler, replacing enforceable rules with types, lints, tests, or hooks, and keeping only irreducible judgment calls. Use for /no-prose, trimming AGENTS.md or CLAUDE.md, cutting repo context bloat, or turning written rules into mechanical checks. Do not use for human-facing docs (use writing), AI-slop edits (use unslop), or research notes (use research).
+description: Audits agent-facing prose (AGENTS.md, CLAUDE.md, rules, skills, and repo docs) to shrink context size by deleting derivable filler, replacing enforceable rules with types, lints, tests, or hooks, and keeping only irreducible judgment calls. Use for /no-prose, trimming AGENTS.md or CLAUDE.md, cutting repo context bloat, or turning written rules into mechanical checks. Do not use for human-facing docs (use writing) or research notes (use empirical-research).
 ---
 
 # No prose

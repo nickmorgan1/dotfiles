@@ -28,7 +28,7 @@ Only these comments survive. Delete everything else (narration, banners, comment
 
 - **Surprises in our own code:** Delete the comment and flag the symbol to reshape (rename, extract, type, or restructure so the behavior is obvious without prose).
 - **Suppressions (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`, etc.):** Check the rule. If it catches real bugs or protects correctness or safety, remove the suppression and flag the underlying symbol to fix.
-- **Claimed constraints (`IMPORTANT`, `do not remove`, `do not change wording`, `too risky`, `fine for now`, `talk to X before changing`, long justifications):** Read nearby code, trace the named symbol or call, and check git history (or run `/why`) before deciding.
+- **Claimed constraints (`IMPORTANT`, `do not remove`, `do not change wording`, `too risky`, `fine for now`, `talk to X before changing`, long justifications):** Read nearby code, trace the named symbol or call, and check git history and the PRs behind it before deciding.
   - Proven external constraint we cannot change → keep.
   - Refuted or still ambiguous after tracing → delete.
   - Real internal constraint → queue for encoding in step 3.
