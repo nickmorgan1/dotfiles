@@ -26,7 +26,7 @@ A skill's `description` and a doc link in `AGENTS.md` are the same object: an al
 - **Cut what the body already says:** do not summarize workflow steps or output formats in `description`.
 - **Name boundaries when skills overlap:** add a short `Not for ... (<other-skill>)` clause to stop mis-triggering.
 - **Sharpen before inlining:** if an agent misses a referenced doc, tighten the pointer wording first; inline only if sharpening fails.
-- **Pick invocation deliberately:** add `disable-model-invocation: true` for manual-only workflows so their descriptions cost zero context load (replace trigger phrasing with a short human one-liner). Leave model-invoked only when the agent should load the skill unprompted.
+- **Pick invocation deliberately:** for a manual-only workflow, start the trigger with "Use only when the user asks to". Use `disable-model-invocation: true` only for a skill that stays in Claude Code; claude.ai rejects it in uploads.
 
 ## 3. Structure and progressive disclosure
 

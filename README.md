@@ -42,19 +42,24 @@ The rest are tools for one job: `grilling`, `writing`, `writing-for-agents`, `no
 
 ### Using them in each app
 
-The installer covers one place: Claude Code running on this Mac, which includes local sessions in the Claude app's Code tab. [Cowork and cloud sessions don't read `~/.claude/skills`](https://code.claude.com/docs/en/skills), and neither do Gemini or Grok. Those need an upload:
+`ai/skills/` is the only copy. It works as a [plugin](https://claude.com/docs/plugins/overview) named `dotfiles`, and this repo is the marketplace that lists it.
 
-```sh
-ai/package-skills.sh
-```
+**Claude (chat, Duet, Cowork, cloud sessions).** Set this up once:
 
-This writes each skill to `ai/dist/` as a folder and a `.zip`.
+1. Turn on code execution in **Settings > Capabilities**.
+2. Open [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, and enter `nickmorgan1/dotfiles`.
+3. Add the `dotfiles` plugin, and turn on **Sync automatically** for the marketplace.
 
-- **Claude** (chat, Projects, Duet, Cowork, cloud sessions): turn on code execution in Settings > Capabilities. Then open [Plugins](https://claude.ai/plugins), choose **Add > Upload plugin**, and pick a zip. If the sidebar shows **Customize** instead, use **Skills > + > Create skill > Upload a skill**. [Claude's skills help](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps.
+Claude reads the default branch, so a change arrives after it is merged. **Check for updates** fetches it right away. If you uploaded any of these skills one by one, delete those copies.
+
+**Claude Code on this Mac.** `install.sh` links each skill, so edits work without a merge. Once the plugin is on your Claude account it syncs to Claude Code too, and each skill is listed twice. To keep only the linked ones, run `claude plugin disable dotfiles@synced`. On a machine without this repo, run `/plugin install dotfiles --marketplace nickmorgan1/dotfiles`.
+
+Type `/dotfiles:<skill>` to call a plugin skill by name, or `/<skill>` for a linked one.
+
+**Gemini and Grok.** These need an upload. `ai/package-skills.sh` writes each skill to `ai/dist/` as a folder and a `.zip`.
+
 - **Gemini**: [create a skill](https://support.google.com/gemini?p=pn_skills) and select the skill's folder.
 - **Grok**: upload at [grok.com/skills](https://grok.com/skills).
 - **Grok Bot**: its docs describe no file upload. Paste the contents of `SKILL.md` into a chat and ask it to save them as a skill.
 
-Claude Code also syncs skills from the Claude account it is signed in to, so an uploaded skill can show up there next to the linked one.
-
-Uploads are copies, so upload again after changing a skill, and delete an app's copy when a skill is removed here. Skills marked `disable-model-invocation` only run in Claude Code when called by name. claude.ai rejects that setting, so the packaged copies leave it out and an app may start those skills by itself.
+Uploads are copies, so upload again after changing a skill, and delete an app's copy when a skill is removed here.

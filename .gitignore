@@ -1,6 +1,7 @@
 # Allowlist. This repository can be checked out as ~/.config, where other
 # apps keep their own files, so anything not named here stays untracked.
 /*
+!/.claude-plugin/
 !/.gitignore
 !/README.md
 !/Brewfile

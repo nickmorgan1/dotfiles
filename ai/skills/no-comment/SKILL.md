@@ -1,7 +1,6 @@
 ---
 name: no-comment
-description: Delete unnecessary comments, fix flagged workarounds and suppressions, and encode claimed constraints in code.
-disable-model-invocation: true
+description: Delete unnecessary code comments and fix the workarounds they hide. Use only when the user asks to clean up or remove comments.
 ---
 
 # No comment

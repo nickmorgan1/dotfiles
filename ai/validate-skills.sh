@@ -16,7 +16,8 @@ errors = []
 if not os.path.isdir(skills_root):
     sys.exit(0)
 
-ALLOWED_BOOL = {"true", "false"}
+# claude.ai rejects uploaded skills that have any other key.
+ALLOWED_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 LINK_RE = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
 
 
@@ -110,10 +111,8 @@ for entry in sorted(os.listdir(skills_root)):
             )
         if "description" not in fm:
             errors.append(f"{skill_md}: missing required 'description' field")
-        if "disable-model-invocation" in fm and fm["disable-model-invocation"] not in ALLOWED_BOOL:
-            errors.append(
-                f"{skill_md}: 'disable-model-invocation' must be true or false"
-            )
+        for key in sorted(fm.keys() - ALLOWED_KEYS):
+            errors.append(f"{skill_md}: '{key}' is rejected by claude.ai; remove it")
 
     for root, _, files in os.walk(skill_dir):
         for fname in sorted(files):
