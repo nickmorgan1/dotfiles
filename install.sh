@@ -76,16 +76,21 @@ remove_dead_link() {
   fi
 }
 
-link_skills() {
-  local skill entry
+# Skills moved to the agent-skills repo, so every skill link into this one is
+# retired. Finder can leave a .DS_Store that keeps a deleted skill's folder
+# around, so a link is removed even when its target still exists.
+remove_retired_skill_links() {
+  local entry
 
   remove_dead_link "$CLAUDE_HOME/skills"
   for entry in "$CLAUDE_HOME/skills"/*; do
-    [[ -e "$ROOT/ai/skills/$(basename "$entry")" ]] || remove_dead_link "$entry"
-  done
-  for skill in "$ROOT/ai/skills"/*/; do
-    skill="$(basename "$skill")"
-    link "ai/skills/$skill" "$CLAUDE_HOME/skills/$skill"
+    [[ -L "$entry" ]] || continue
+    case "$(readlink "$entry")" in
+      "$ROOT"/*)
+        echo "remove  $entry"
+        run rm "$entry"
+        ;;
+    esac
   done
 }
 
@@ -107,7 +112,7 @@ hook_up_zsh() {
 }
 
 link ai/AGENTS.md "$CLAUDE_HOME/CLAUDE.md"
-link_skills
+remove_retired_skill_links
 link tmux "$HOME/.config/tmux"
 link tmux/tmux.conf "$HOME/.tmux.conf"
 link git/ignore "$HOME/.config/git/ignore"

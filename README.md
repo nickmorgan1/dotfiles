@@ -1,6 +1,6 @@
 # dotfiles
 
-Sets up a new Mac, and keeps the skills and instructions I use with AI apps in one place.
+Sets up a new Mac: shell, tmux, git, vim, apps, and the instructions Claude Code follows.
 
 ## New computer
 
@@ -18,7 +18,6 @@ The installer links files into place, so edits in the repo take effect right awa
 | Path | Linked to |
 | --- | --- |
 | `ai/AGENTS.md` | `~/.claude/CLAUDE.md` |
-| `ai/skills/<name>` | `~/.claude/skills/<name>` |
 | `tmux/` | `~/.config/tmux` and `~/.tmux.conf` |
 | `shell/alias.zsh` | sourced from `~/.zshrc` |
 | `shell/starship.toml` | `~/.config/starship.toml` |
@@ -30,17 +29,6 @@ The installer links files into place, so edits in the repo take effect right awa
 
 ## Skills
 
-The installer covers one place: Claude Code running on this Mac, which includes local sessions in the Claude app's Code tab. [Cowork and cloud sessions don't read `~/.claude/skills`](https://code.claude.com/docs/en/skills), and neither do Gemini or Grok. Those need an upload:
+My AI skills live in [agent-skills](https://github.com/nickmorgan1/agent-skills), a private repo that Claude installs as a plugin. Its README has the setup steps. Once the plugin is on your Claude account, it syncs to Claude Code on this Mac too, so the installer doesn't link any skills. It removes links that older versions of this repo made.
 
-```sh
-ai/package-skills.sh
-```
-
-This writes each skill to `ai/dist/` as a folder and a `.zip`.
-
-- **Claude** (chat, Cowork, cloud sessions): upload the zip at [claude.ai/customize/skills](https://claude.ai/customize/skills/yours).
-- **Gemini**: [create a skill](https://support.google.com/gemini?p=pn_skills) and select the skill's folder.
-- **Grok**: upload at [grok.com/skills](https://grok.com/skills).
-- **Grok Bot**: its docs describe no file upload. Paste the contents of `SKILL.md` into a chat and ask it to save them as a skill.
-
-Uploads are copies, so upload again after changing a skill. Skills marked `disable-model-invocation` only run in Claude Code when called by name. claude.ai rejects that setting, so the packaged copies leave it out and an app may start those skills by itself.
+`ai/AGENTS.md` stays here because it is configuration for Claude Code. It relies on the `design-principles` and `writing` skills from that plugin.
