@@ -14,6 +14,3 @@ alias rd="rm -rf"
 
 # easier way to cd back one level
 alias ..="cd .."
-
-[ -n "$(command -v nvim)" ] && alias vim="nvim"
-
